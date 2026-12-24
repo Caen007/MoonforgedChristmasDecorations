@@ -6,6 +6,68 @@ Every piece has been designed to match Valheim’s atmosphere while adding warmt
 > **Updated for Valheim 1.0.**  
 > The mod project has also been updated to **Unity 6.0.75f1** and refreshed for the current Valheim and Jötunn systems.
 
+
+## 🎄 Version 1.1.0 – Christmas Funfair Update
+
+Celebrate Yule with two new rideable attractions for your Viking village!
+
+### 🎠 Christmas Carousel (Merry-Go-Round)
+
+![Christmas Carousel](https://raw.githubusercontent.com/Caen007/MoonforgedChristmasDecorations/main/img/Carousel.png)
+
+[▶ Watch the Christmas Carousel on TikTok](https://www.tiktok.com/@cane0s/video/7722929649864477974)
+
+- Take a seat on a festive reindeer and enjoy the ride with friends.
+- The carousel starts gradually, rotates smoothly, and slows down at the end of the ride.
+- Animated garlands, sparkling Christmas lights, glowing lanterns, and synchronized music bring the attraction to life.
+- The start/stop button lets you run the carousel even when nobody is riding.
+- The ride continues while passengers remain seated; when the last rider gets off, it slows down and the music fades.
+
+---
+
+### 🎡 Christmas Ferris Wheel
+
+![Christmas Ferris Wheel](https://raw.githubusercontent.com/Caen007/MoonforgedChristmasDecorations/main/img/Ferris_Wheel.png)
+
+[▶ Watch the Christmas Ferris Wheel on TikTok](https://www.tiktok.com/@cane0s/video/7722932493766135062)
+
+- Eight festive cabins stay upright as the wheel rotates.
+- Automatic boarding gives passengers eight seconds per cabin, and the ramp stays raised while passengers board or leave.
+- Enjoy one complete revolution with smooth acceleration and braking, accompanied by synchronized music.
+- After the last passenger leaves, the wheel advances to the next empty cabin, ready for another ride.
+- Seven animated light-show patterns play in a shuffled order, with glowing cabin lanterns and rainbow stars.
+- Use the start/stop button to run the wheel as a decorative attraction when it is empty.
+
+### 🔨 Building the Attractions
+
+Both rides are available in the **Moonforged** Hammer category and require a **Forge**.
+
+| Material | Carousel | Ferris Wheel |
+|---|---:|---:|
+| Fine Wood | 20 | 20 |
+| Iron | 20 | 20 |
+| Black Metal | 10 | 10 |
+| Red Jute | 20 | 20 |
+
+The rides are designed for multiplayer, with synchronized motion, lighting, music and button effects.
+
+
+---
+## 📝 Version 1.0.9
+
+### Reindeer petting
+
+- Petting Santa's Reindeer or Rudolph now shows pink hearts above the reindeer, plays Valheim's deer call, and displays "The reindeer is happy!" Petting no longer gives Freeze Glands.
+
+### Building costs
+
+- **Santa's Reindeer (Workbench):** 4 Deer Meat, 20 Deer Hide, 5 Deer Trophies, and 2 Silver.
+- **Rudolph (Workbench):** 4 Deer Meat, 20 Deer Hide, 5 Deer Trophies, 1 Raspberry, and 2 Silver.
+- **Santa's Sled (Forge):** 40 Wood, 20 Bronze Nails, 5 Bronze, 15 Iron, and 5 Silver.
+- **Standing Santa:** Added 1 Silver to the existing recipe.
+- **Sitting Santa:** Added 2 Silver to the existing recipe.
+- Silver is not returned when these pieces are dismantled.
+
 ---
 ## 📝 Version 1.0.8
 
@@ -149,6 +211,8 @@ Enjoy spreading festive surprises! 🎄
 - **Garlands, Wreaths & Mistletoe** for cozy hallways and walls.
 - **Icicle Lights, Snowflake Lamps & Town Square Lights** with glowing winter effects.
 - **Santa’s Sleigh & Reindeer** – fully rideable and linked by animated reins.
+- **Christmas Carousel** – rideable reindeer, music and animated festive lights.
+- **Christmas Ferris Wheel** – eight cabins, a moving ramp, music and a seven-pattern light show.
 - **Mini Christmas Train** – interactive and rideable.
 - **Santa’s Christmas Throne** – sit on the main seat or each armrest.
 - **Festive Gifts, Candy Canes, Bows & Stockings**.
@@ -184,10 +248,12 @@ The star glows with animated rainbow light.
 Several decorations include interactions instead of being purely decorative:
 
 - **Santa’s Sleigh:** Sit inside and ride alongside the reindeer.
+- **Christmas Carousel:** Sit on a reindeer to start the ride, or use the button to run it while empty.
+- **Christmas Ferris Wheel:** Board a cabin to begin automatic boarding and enjoy the ride, or use the start/stop button when empty.
 - **Christmas Train:** Start or stop the train by interacting with the locomotive. The wagons are rideable while the train circles the track.
 - **Animated Lights:** Change their blinking speed and synchronize connected lights of the same type.
 - **Music Box:** Interact with it to control its animation and music.
-- **Reindeer:** Pet a reindeer and it may sneeze out a **Freeze Gland** as a festive gift.
+- **Reindeer:** Pet Santa's Reindeer or Rudolph to see pink hearts above them and hear a deer call. Petting does not give items.
 - **Wrapping Box:** Shakes occasionally while idle and performs a jump-and-spin animation when a gift finishes wrapping.
 - **Christmas Stockings:** Store gifts created with the Wrapping Table.
 
@@ -296,7 +362,7 @@ More decorations, interactions, improvements, and festive surprises are planned!
 
 ## 🎄 Special Thanks
 
-- **The Undertaker**
+- **The Undertaker** for testing and sound for the Ferris Wheel .
 
 --- 
 **I made this mod for a friend I’ll never forget.**

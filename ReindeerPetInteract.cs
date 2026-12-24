@@ -5,6 +5,7 @@ namespace Moonforged.ChristmasDecorations
     public class ReindeerPetInteract : MonoBehaviour, Interactable, Hoverable
     {
         private Piece piece;
+        private float lastPetTime = float.NegativeInfinity;
 
         private void Awake()
         {
@@ -29,31 +30,25 @@ namespace Moonforged.ChristmasDecorations
             if (player == null)
                 return false;
 
-            GameObject freezeGlandPrefab = ObjectDB.instance != null
-                ? ObjectDB.instance.GetItemPrefab("FreezeGland")
-                : null;
+            if (Time.time - lastPetTime <= 1f)
+                return false;
 
-            if (freezeGlandPrefab == null && ZNetScene.instance != null)
-                freezeGlandPrefab = ZNetScene.instance.GetPrefab("FreezeGland");
+            lastPetTime = Time.time;
 
-            if (freezeGlandPrefab == null)
+            ZNetScene scene = ZNetScene.instance;
+            if (scene != null)
             {
-                player.Message(MessageHud.MessageType.Center, "The reindeer could not find a frozen booger.");
-                return true;
+                // Spawn the hearts and deer sound at the reindeer, without a parent.
+                GameObject hearts = scene.GetPrefab("vfx_boar_love");
+                if (hearts != null)
+                    Instantiate(hearts, transform.position, transform.rotation);
+
+                GameObject deerSound = scene.GetPrefab("sfx_deer_idle");
+                if (deerSound != null)
+                    Instantiate(deerSound, transform.position, transform.rotation);
             }
 
-            Inventory inventory = player.GetInventory();
-            bool addedFreezeGland = inventory != null
-                ? inventory.AddItem(freezeGlandPrefab, 1)
-                : false;
-
-            if (!addedFreezeGland)
-            {
-                player.Message(MessageHud.MessageType.Center, "Your inventory is full.");
-                return true;
-            }
-
-            player.Message(MessageHud.MessageType.Center, "The reindeer sneezes and gives you a frozen booger!");
+            player.Message(MessageHud.MessageType.Center, "The reindeer is happy!");
             return true;
         }
 

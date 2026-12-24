@@ -16,7 +16,7 @@ namespace Moonforged.ChristmasDecorations
     {
         public const string PluginGUID = "Moonforged.ChristmasDecorations";
         public const string PluginName = "Moonforged Christmas Decorations";
-        public const string PluginVersion = "1.0.8";
+        public const string PluginVersion = "1.1.0";
 
         private AssetBundle christmasBundle;
         public static ConfigEntry<string> PlayerPreferredCategory;

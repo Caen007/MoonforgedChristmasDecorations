@@ -391,7 +391,8 @@ namespace Moonforged.ChristmasDecorations
                     new RequirementConfig("FineWood", 10),
                     new RequirementConfig("LeatherScraps", 10),
                     new RequirementConfig("Raspberry", 10),
-                    new RequirementConfig("Coal", 5)
+                    new RequirementConfig("Coal", 5),
+                    new RequirementConfig("Silver", 1, recover: false)
                 }, "Saint Nicholas", "building", 0, "Workbench"),
 
                 // #48
@@ -399,7 +400,8 @@ namespace Moonforged.ChristmasDecorations
                     new RequirementConfig("FineWood", 10),
                     new RequirementConfig("LeatherScraps", 10),
                     new RequirementConfig("Raspberry", 10),
-                    new RequirementConfig("Coal", 5)
+                    new RequirementConfig("Coal", 5),
+                    new RequirementConfig("Silver", 2, recover: false)
                 }, "Saint Nicholas", "building", 0, "Workbench"),
 
     
@@ -444,21 +446,27 @@ namespace Moonforged.ChristmasDecorations
                 // #54
                 new RelicRegistration("M_Deer", "Santa’s Reindeers", new[] {
                     new RequirementConfig("DeerMeat", 4),
-                    new RequirementConfig("DeerHide", 4)
+                    new RequirementConfig("DeerHide", 20),
+                    new RequirementConfig("TrophyDeer", 5),
+                    new RequirementConfig("Silver", 2, recover: false)
                 }, "Dasher, Dancer, Prancer, Vixen, Comet, Cupid, Donner, Blitzen", "building", 0, "Workbench"),
 
                 // #55
                 new RelicRegistration("M_Deer_Rudy", "Rudolph the Red-Nosed Reindeer", new[] {
                     new RequirementConfig("DeerMeat", 4),
-                    new RequirementConfig("DeerHide", 4),
-                    new RequirementConfig("Raspberry", 1)
+                    new RequirementConfig("DeerHide", 20),
+                    new RequirementConfig("TrophyDeer", 5),
+                    new RequirementConfig("Raspberry", 1),
+                    new RequirementConfig("Silver", 2, recover: false)
                 }, "A very shiny nose. You might even say it glows.", "building", 0, "Workbench"),
 
                 // #56
                 new RelicRegistration("M_Christmas_Sled", "Santa’s Sled", new[] {
                     new RequirementConfig("Wood", 40),
                     new RequirementConfig("BronzeNails", 20),
-                    new RequirementConfig("Bronze", 5)
+                    new RequirementConfig("Bronze", 5),
+                    new RequirementConfig("Iron", 15),
+                    new RequirementConfig("Silver", 5, recover: false)
                 }, "Sanat`s Christmas Sled, you can sit in it.", "building", 0, "Forge"),
 
                 // #57
@@ -466,6 +474,19 @@ namespace Moonforged.ChristmasDecorations
                     new RequirementConfig("FineWood", 5),
                     new RequirementConfig("Iron", 1)
                 }, "A small train that runs around its track and you can ride it round and round.", "building", 0, "Forge"),
+                
+                new RelicRegistration("M_Carousel_Marry_go_round", "Christmas Carousel", new[] {
+                    new RequirementConfig("FineWood", 20),
+                    new RequirementConfig("Iron", 20),
+                    new RequirementConfig("BlackMetal", 10),
+                    new RequirementConfig("JuteRed", 20)
+                }, "A festive reindeer carousel. Take a seat or start the empty ride using the button.", "building", 0, "Forge"),
+                new RelicRegistration("M_FERRIS_WHEEL", "Christmas Ferris Wheel", new[] {
+                    new RequirementConfig("FineWood", 20),
+                    new RequirementConfig("Iron", 20),
+                    new RequirementConfig("BlackMetal", 10),
+                    new RequirementConfig("JuteRed", 20)
+                }, "A festive Ferris wheel. Board a cabin and enjoy the ride.", "building", 0, "Forge"),
             }),
 
             // ===================== BANNERS & THRONE =====================
@@ -856,6 +877,12 @@ namespace Moonforged.ChristmasDecorations
             piece.m_description = reg.Description;
             piece.m_groundOnly = false;
 
+            if (reg.PrefabName == "M_Carousel_Marry_go_round")
+                CarouselRide.Install(prefab, bundle.LoadAsset<AudioClip>("assets/moonforged christmas decorations/carousel/prefabs/m_carousel_marry_go_round.ogg"));
+
+            if (reg.PrefabName == "M_FERRIS_WHEEL")
+                FerrisWheelRide.Install(prefab, bundle.LoadAsset<AudioClip>("assets/moonforged christmas decorations/ferries wheel/prefab/ferris_wheel.ogg"));
+
             if (StockingGiftStorage.IsStockingPrefabName(reg.PrefabName))
                 StockingGiftStorage.Install(prefab);
 
@@ -974,6 +1001,16 @@ namespace Moonforged.ChristmasDecorations
             if (destroySFX != null) destroyArr.Add(new EffectList.EffectData { m_prefab = destroySFX, m_enabled = true });
             destroyFX.m_effectPrefabs = destroyArr.ToArray();
             wear.m_destroyedEffect = destroyFX;
+
+            // Reuse the vanilla iron gate's placement and destruction effects.
+            if (reg.PrefabName == "M_Carousel_Marry_go_round" || reg.PrefabName == "M_FERRIS_WHEEL")
+            {
+                GameObject gate = ZNetScene.instance?.GetPrefab("iron_grate");
+                Piece gatePiece = gate != null ? gate.GetComponent<Piece>() : null;
+                WearNTear gateWear = gate != null ? gate.GetComponent<WearNTear>() : null;
+                if (gatePiece != null) piece.m_placeEffect = gatePiece.m_placeEffect;
+                if (gateWear != null) wear.m_destroyedEffect = gateWear.m_destroyedEffect;
+            }
 
             // Jötunn piece registration
             var config = new PieceConfig
